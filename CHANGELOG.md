@@ -88,3 +88,4 @@ To undo everything, see `docs/REVERT-live-backup-2026-10-21.md`.
 | Y3 | profiles/investor.html | Savings interest input and Savings Interest Tax card (starting rate, Personal Savings Allowance, 2026/27 vs 2027/28); tax year option; dividends and CGT now sit on top of savings interest |
 | Y4 | blog/property-savings-tax-rise-2027.html (new) | Article: the April 2027 rates, ordering and relief changes, landlord and saver worked examples computed with js/tax-2027.js, Scotland and Wales, sources |
 | Y5 | sitemap.xml, llms.txt, landlord and investor related links | New article listed and linked |
+| Y6 | blog/mileage-allowance-2026-27.html | Update note: Budget 2026 made 55p permanent and raises the rate above 10,000 business miles from 25p to 35p from 6 April 2027 (Budget 2026 document, measure table line 5). 2026/27 figures unchanged |
