@@ -89,3 +89,12 @@ To undo everything, see `docs/REVERT-live-backup-2026-10-21.md`.
 | Y4 | blog/property-savings-tax-rise-2027.html (new) | Article: the April 2027 rates, ordering and relief changes, landlord and saver worked examples computed with js/tax-2027.js, Scotland and Wales, sources |
 | Y5 | sitemap.xml, llms.txt, landlord and investor related links | New article listed and linked |
 | Y6 | blog/mileage-allowance-2026-27.html | Update note: Budget 2026 made 55p permanent and raises the rate above 10,000 business miles from 25p to 35p from 6 April 2027 (Budget 2026 document, measure table line 5). 2026/27 figures unchanged |
+
+## Visible FAQs (branch `feature/visible-faqs`)
+
+| ID | File | Change |
+|:-|:-|:-|
+| S1 | index.html, profiles/employed.html, css/style.css | FAQ questions and answers now shown on the page (6 on the homepage, 4 on Employed), generated from the same list as the FAQPage structured data, so they match exactly. Google's structured data guidelines require marked-up content to be visible |
+| S2 | index.html, profiles/employed.html (FAQ text) | Figures re-checked against GOV.UK (rates and thresholds for employers 2026 to 2027). Wording corrected: "Most contractors..." (unverifiable) now "Two salary levels are often compared"; "2%" now "2 percentage points"; "savings show up in your take-home pay" now "take-home pay falls by less than the amount you sacrifice"; England, Wales and Northern Ireland added where Scottish rates differ; one em dash removed |
+| S3 | index.html | Card for the April 2027 property and savings article; April 2026 banner says "2 percentage points" |
+| S4 | profiles/landlord.html, profiles/investor.html | Tax year select fixed to 2026/27 by default (`selected`, `autocomplete="off"`), so a browser cannot restore an earlier 2027/28 choice on refresh |
