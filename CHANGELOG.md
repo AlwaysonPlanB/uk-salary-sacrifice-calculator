@@ -78,3 +78,13 @@ To undo everything, see `docs/REVERT-live-backup-2026-10-21.md`.
 | ID | File | Change |
 |:-|:-|:-|
 | M1 | js/affiliate.js, js/mileage-box.js, blog/mileage-allowance-2026-27.html | Reverted the temporary version-neutral MileLog wording (commit 273d7ae) now that MileLog 1.2.0 with the 55p rate is approved. The article again says the app switches 55p to 25p at 10,000 miles and keeps 2025/26 trips at 45p; two cards and the box say "at HMRC rates" |
+
+## April 2027 property and savings rates (branch `feature/2027-28-property-savings`)
+
+| ID | File | Change |
+|:-|:-|:-|
+| Y1 | js/tax-2027.js (new), tests/tax-2027-checks.mjs (new) | Income tax by type of income for 2026/27 and 2027/28: property and savings at 24/44/49 from 6 April 2027 (Budget 2026 Annex A), allowances set against other income first, then property, savings, dividends (HMRC technical note), finance cost relief at the property basic rate. 23 checks, including HMRC's worked example (£3,926) and exact agreement with the 2026/27 engine |
+| Y2 | profiles/landlord.html | Tax year option (2026/27 or 2027/28); "From April 2027" card showing tax on the same figures in both years; credit label shows 20% or 24%; 2027/28 disabled for Scottish taxpayers with a note (Scottish property rates proposed 3 Dec 2026, not included yet). 2026/27 results unchanged |
+| Y3 | profiles/investor.html | Savings interest input and Savings Interest Tax card (starting rate, Personal Savings Allowance, 2026/27 vs 2027/28); tax year option; dividends and CGT now sit on top of savings interest |
+| Y4 | blog/property-savings-tax-rise-2027.html (new) | Article: the April 2027 rates, ordering and relief changes, landlord and saver worked examples computed with js/tax-2027.js, Scotland and Wales, sources |
+| Y5 | sitemap.xml, llms.txt, landlord and investor related links | New article listed and linked |
