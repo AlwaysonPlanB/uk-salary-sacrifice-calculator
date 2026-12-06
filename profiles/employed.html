@@ -125,7 +125,7 @@
         <span class="badge">Tax Year 2026/27</span>
         <h1>Take-Home Pay &amp; Salary Calculator 2026/27</h1>
         <p>Free UK salary calculator for employed workers. Calculate your take-home pay after income tax, National Insurance, student loan repayments, pension contributions, and salary sacrifice — using the latest HMRC rates and thresholds for the 2026/27 tax year. Includes Scottish tax bands and the £100k personal allowance taper.</p>
-        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">Rates checked against GOV.UK: October 2026</p>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">Rates checked against GOV.UK: December 2026</p>
       </div>
     </section>
 
@@ -417,26 +417,97 @@
       <div id="affiliateContainer"></div>
     </section>
 
-    <!-- Tax Rates Reference (collapsible) -->
-    <section class="container" style="margin-top:2.5rem;">
+    <!-- How take-home pay is worked out: guide with 2026/27 rate tables (figures from GOV.UK and gov.scot) -->
+    <section class="container guide" style="margin-top:2.5rem;">
       <div class="result-section">
-        <div class="collapsible-header" role="button" tabindex="0">
-          <h3>2026/27 Tax Rates Reference</h3>
-          <span class="chevron">&#9660;</span>
+        <h2>How Your Take-Home Pay Is Worked Out</h2>
+        <p>The calculator above follows the same steps as a payroll, using the 2026/27 rates published on GOV.UK.</p>
+        <ol>
+          <li><strong>Start with your gross salary</strong> for the year.</li>
+          <li><strong>Take off any salary sacrifice</strong>, such as pension, cycle to work or an electric car lease. Tax and National Insurance are worked out on what is left.</li>
+          <li><strong>Apply your Personal Allowance.</strong> The first &pound;12,570 is tax-free. It falls by &pound;1 for every &pound;2 of adjusted net income over &pound;100,000.</li>
+          <li><strong>Work out Income Tax</strong> on the rest, band by band (tables below).</li>
+          <li><strong>Work out employee National Insurance:</strong> 8% on earnings between &pound;12,570 and &pound;50,270 a year, then 2% above.</li>
+          <li><strong>Take off student loan repayments</strong> if you have a plan: a percentage of your earnings above your plan&rsquo;s threshold.</li>
+          <li><strong>What is left is your take-home pay.</strong></li>
+        </ol>
+        <p class="guide-example"><strong>Example:</strong> a &pound;35,000 salary in England, Wales or Northern Ireland, with no salary sacrifice or student loan. Income Tax: (&pound;35,000 &minus; &pound;12,570) &times; 20% = &pound;4,486. National Insurance: (&pound;35,000 &minus; &pound;12,570) &times; 8% = &pound;1,794.40. Take-home pay: &pound;28,719.60 a year, or &pound;2,393.30 a month.</p>
+
+        <h3>Income Tax rates 2026/27: England, Wales and Northern Ireland</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Band</th><th>Taxable income</th><th>Rate</th></tr></thead>
+            <tbody>
+              <tr><td>Personal Allowance</td><td>Up to &pound;12,570</td><td>0%</td></tr>
+              <tr><td>Basic rate</td><td>&pound;12,571 to &pound;50,270</td><td>20%</td></tr>
+              <tr><td>Higher rate</td><td>&pound;50,271 to &pound;125,140</td><td>40%</td></tr>
+              <tr><td>Additional rate</td><td>Over &pound;125,140</td><td>45%</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="collapsible-body">
-          <div style="padding:0.5rem 0; font-size:0.9rem; color:var(--text-muted); line-height:1.8;">
-            <p><strong>Personal Allowance:</strong> &pound;12,570 (tapers &pound;1 per &pound;2 above &pound;100,000)</p>
-            <p><strong>Basic Rate (20%):</strong> &pound;12,571 &ndash; &pound;50,270</p>
-            <p><strong>Higher Rate (40%):</strong> &pound;50,271 &ndash; &pound;125,140</p>
-            <p><strong>Additional Rate (45%):</strong> Over &pound;125,140</p>
-            <p style="margin-top:0.75rem;"><strong>Employee NI:</strong> 8% on &pound;12,570 &ndash; &pound;50,270 | 2% above &pound;50,270</p>
-            <p><strong>Employer NI:</strong> 15% above &pound;5,000</p>
-            <p style="margin-top:0.75rem;"><strong>Scottish Rates:</strong> Starter 19% | Basic 20% | Intermediate 21% | Higher 42% | Advanced 45% | Top 48%</p>
-            <p style="margin-top:0.75rem;"><strong>Pension Annual Allowance:</strong> &pound;60,000. Reduced only if threshold income is over &pound;200,000 and adjusted income (including employer contributions) is over &pound;260,000, by &pound;1 for every &pound;2 above &pound;260,000, to a minimum of &pound;10,000. Pension salary sacrifice is treated as set up after 8 July 2015.</p>
-            <p><strong>EV BIK Rate:</strong> 4% for zero-emission vehicles</p>
-          </div>
+        <p class="guide-note">You do not get a Personal Allowance on taxable income over &pound;125,140. <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener noreferrer">GOV.UK: Income Tax rates &rarr;</a></p>
+
+        <h3>Income Tax rates 2026/27: Scotland</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Band</th><th>Taxable income</th><th>Rate</th></tr></thead>
+            <tbody>
+              <tr><td>Personal Allowance</td><td>Up to &pound;12,570</td><td>0%</td></tr>
+              <tr><td>Starter rate</td><td>&pound;12,571 to &pound;16,537</td><td>19%</td></tr>
+              <tr><td>Basic rate</td><td>&pound;16,538 to &pound;29,526</td><td>20%</td></tr>
+              <tr><td>Intermediate rate</td><td>&pound;29,527 to &pound;43,662</td><td>21%</td></tr>
+              <tr><td>Higher rate</td><td>&pound;43,663 to &pound;75,000</td><td>42%</td></tr>
+              <tr><td>Advanced rate</td><td>&pound;75,001 to &pound;125,140</td><td>45%</td></tr>
+              <tr><td>Top rate</td><td>Over &pound;125,140</td><td>48%</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="guide-note">Assumes the standard Personal Allowance. <a href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2026-to-2027/" target="_blank" rel="noopener noreferrer">gov.scot: Scottish Income Tax rates and bands &rarr;</a></p>
+
+        <h3>National Insurance 2026/27 (most employees)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Your pay</th><th>Employee rate</th></tr></thead>
+            <tbody>
+              <tr><td>Up to &pound;242 a week (&pound;12,570 a year)</td><td>0%</td></tr>
+              <tr><td>&pound;242 to &pound;967 a week (&pound;1,048 to &pound;4,189 a month)</td><td>8%</td></tr>
+              <tr><td>Over &pound;967 a week (&pound;50,270 a year)</td><td>2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="guide-note">Category A, the standard category. Your employer pays 15% on your pay above &pound;5,000 a year (&pound;96 a week) on top. <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" target="_blank" rel="noopener noreferrer">GOV.UK: Rates and thresholds for employers 2026 to 2027 &rarr;</a></p>
+
+        <h3>Student loan thresholds 2026/27</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Plan</th><th>You repay on earnings above</th><th>Rate</th></tr></thead>
+            <tbody>
+              <tr><td>Plan 1</td><td>&pound;26,900 a year</td><td>9%</td></tr>
+              <tr><td>Plan 2</td><td>&pound;29,385 a year</td><td>9%</td></tr>
+              <tr><td>Plan 4 (Scotland)</td><td>&pound;33,795 a year</td><td>9%</td></tr>
+              <tr><td>Plan 5</td><td>&pound;25,000 a year</td><td>9%</td></tr>
+              <tr><td>Postgraduate Loan</td><td>&pound;21,000 a year</td><td>6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Why your payslip might not match</h3>
+        <ul>
+          <li><strong>Your tax code.</strong> 1257L is the code most people with one job or pension have. Company benefits, such as medical insurance, can reduce your tax-free amount and change your code. If you start a job and your new employer does not know your previous income, you may be on an emergency tax code, ending in W1, M1, X or NONCUM. Then your tax is worked out on that week or month&rsquo;s pay only. <a href="https://www.gov.uk/tax-codes" target="_blank" rel="noopener noreferrer">GOV.UK: Tax codes &rarr;</a></li>
+          <li><strong>Pay period.</strong> National Insurance thresholds are set per week or per month (&pound;242 to &pound;967 a week, &pound;1,048 to &pound;4,189 a month), so a month with a bonus or overtime can show more National Insurance than an even share of the yearly figure.</li>
+          <li><strong>How your pension is paid.</strong> The calculator treats your pension contribution as salary sacrifice. If your pension uses relief at source instead, you pay in from your pay after tax and your pension provider claims tax relief at the basic 20% rate. <a href="https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief" target="_blank" rel="noopener noreferrer">GOV.UK: Pension tax relief &rarr;</a></li>
+          <li><strong>Other taxable benefits.</strong> The calculator includes an electric car lease through salary sacrifice. Other benefits, such as a company car you do not lease through salary sacrifice, or medical insurance, are not included.</li>
+        </ul>
+
+        <h3>What your employer pays on top</h3>
+        <ul>
+          <li><strong>Employer National Insurance:</strong> 15% on your pay above &pound;5,000 a year. Salary sacrifice reduces this too.</li>
+          <li><strong>Workplace pension:</strong> under automatic enrolment, the legal minimum is 3% from your employer and 8% in total, in most schemes worked out on your earnings between &pound;6,240 and &pound;50,270 a year. Your scheme can pay in more. <a href="https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay" target="_blank" rel="noopener noreferrer">GOV.UK: What you, your employer and the government pay &rarr;</a></li>
+        </ul>
+
+        <h3>Other 2026/27 figures</h3>
+        <p><strong>Pension Annual Allowance:</strong> &pound;60,000. Reduced only if threshold income is over &pound;200,000 and adjusted income (including employer contributions) is over &pound;260,000, by &pound;1 for every &pound;2 above &pound;260,000, to a minimum of &pound;10,000. Pension salary sacrifice is treated as set up after 8 July 2015.</p>
+        <p><strong>Electric car benefit in kind:</strong> 4% for zero-emission cars.</p>
       </div>
     </section>
 
