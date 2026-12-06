@@ -34,3 +34,4 @@
 - [Inside IR35 True Cost](https://uktaxcal.com/blog/ir35-umbrella-impact-2026.html): Umbrella company rate erosion for IT contractors.
 - [Fiscal Drag](https://uktaxcal.com/blog/fiscal-drag-frozen-thresholds.html): Impact of frozen thresholds since 2021.
 - [Mileage Allowance 2026/27](https://uktaxcal.com/blog/mileage-allowance-2026-27.html): The 55p rate from April 2026 for sole traders, employees, directors and landlords.
+- [Property and Savings Tax Rise April 2027](https://uktaxcal.com/blog/property-savings-tax-rise-2027.html): Rental profit and savings interest taxed at 24%, 44% and 49% from 6 April 2027 (Budget 2026), with worked examples. The Landlord and Investor calculators have a 2027/28 option.

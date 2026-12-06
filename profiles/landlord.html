@@ -85,7 +85,7 @@
         <span class="badge">Tax Year 2026/27</span>
         <h1>Landlord Rental Income Tax Calculator 2026/27</h1>
         <p>Free UK landlord tax calculator for buy-to-let and rental property income. Calculate income tax on rent, Section 24 mortgage interest restriction, capital gains on property disposal, and take-home pay, updated for April 2026 HMRC rates. MTD for Income Tax now applies if your qualifying income (rent before expenses, plus any self-employment turnover) was over £50,000 in 2024/25, and from April 2027 if it was over £30,000 in 2025/26.</p>
-        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">Rates checked against GOV.UK: October 2026</p>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">Rates checked against GOV.UK: December 2026</p>
       </div>
     </section>
 
@@ -96,6 +96,21 @@
         <!-- ============ LEFT COLUMN — Inputs ============ -->
         <h2 class="sr-only">Your details and results</h2>
         <div class="input-column">
+
+          <!-- Card 0: Tax Year -->
+          <div class="result-section">
+            <h3>Tax Year</h3>
+
+            <div class="form-group">
+              <label for="taxYear">Tax year</label>
+              <select id="taxYear">
+                <option value="2026/27">2026/27 (6 April 2026 to 5 April 2027)</option>
+                <option value="2027/28">2027/28 (from 6 April 2027, new property rates)</option>
+              </select>
+            </div>
+            <p id="taxYearNote" style="font-size:0.82rem; color:var(--text-muted); margin:0;">From 6 April 2027, rental profit is taxed at 24%, 44% and 49%, and mortgage interest relief rises to 24% (Budget 2026, still to be confirmed in the Finance Bill). <a href="https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">GOV.UK: property and savings rates &rarr;</a></p>
+            <p id="taxYearScotNote" style="display:none; font-size:0.82rem; color:var(--text-muted); margin:0.5rem 0 0;">Scottish rates for property income in 2027/28 were proposed in the Scottish Budget on 3 December 2026 and are not in this calculator yet, so 2027/28 covers England, Wales and Northern Ireland only.</p>
+          </div>
 
           <!-- Card 1: Rental Income -->
           <div class="result-section">
@@ -191,7 +206,7 @@
 
             <div class="warning active blue" style="display:flex;">
               <span class="warning-icon">&#9432;</span>
-              <div><strong>Section 24 Restriction:</strong> Since April 2020, mortgage interest is no longer deducted from rental income. Instead, you receive a 20% tax credit on mortgage interest paid. This means higher and additional rate taxpayers pay more tax on rental income than before the restriction.</div>
+              <div><strong>Section 24 Restriction:</strong> Since April 2020, mortgage interest is no longer deducted from rental income. Instead, you receive a 20% tax credit on mortgage interest paid. This means higher and additional rate taxpayers pay more tax on rental income than before the restriction. From April 2027 the credit is given at the new property basic rate of 24%.</div>
             </div>
             <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">Section 24 applies to individual landlords only; limited companies can still deduct mortgage interest in full. <a href="https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Mortgage interest restriction &rarr;</a></p>
           </div>
@@ -238,10 +253,10 @@
               <span class="value" id="resTax">&minus;&pound;0</span>
             </div>
             <div class="result-row" style="color:var(--color-green);">
-              <span class="label">Mortgage Interest Tax Credit (20%)</span>
+              <span class="label">Mortgage Interest Tax Credit (<span id="resMortRateLabel">20%</span>)</span>
               <span class="value" id="resMortCredit">&pound;0</span>
             </div>
-            <p id="mortCarryNote" style="display:none; font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem; margin-bottom:0;">The credit is limited to 20% of the lowest of your mortgage interest, your property profit and your income above the Personal Allowance. <span id="mortCarryAmount"></span> of interest is carried forward to next year. <a href="https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: How it's worked out &rarr;</a></p>
+            <p id="mortCarryNote" style="display:none; font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem; margin-bottom:0;">The credit is limited to <span id="resMortRateNote">20%</span> of the lowest of your mortgage interest, your property profit and your income above the Personal Allowance. <span id="mortCarryAmount"></span> of interest is carried forward to next year. <a href="https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: How it's worked out &rarr;</a></p>
             <div class="result-row negative">
               <span class="label">Net Tax After Credit</span>
               <span class="value" id="resNetTax">&minus;&pound;0</span>
@@ -265,6 +280,28 @@
             </div>
           </div>
 
+          <!-- April 2027 change: same figures in both tax years -->
+          <div class="result-section" id="yearCompare">
+            <h3>From April 2027</h3>
+
+            <div class="result-row">
+              <span class="label">Tax on these figures in 2026/27</span>
+              <span class="value" id="resTax2627">&pound;0</span>
+            </div>
+            <div class="result-row">
+              <span class="label">Tax on these figures in 2027/28</span>
+              <span class="value" id="resTax2728">&pound;0</span>
+            </div>
+            <div class="result-row total">
+              <span class="label">Change each year</span>
+              <span class="value" id="resTaxChange">&pound;0</span>
+            </div>
+
+            <p style="margin-top:1rem; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
+              Income Tax after the mortgage interest credit, with the same rent, expenses, other income and pension in both years. From 6 April 2027 rental profit is taxed at 24%, 44% and 49% and the credit rises to 24%. <a href="../blog/property-savings-tax-rise-2027.html" style="color:var(--accent);">What the April 2027 rise means for landlords &rarr;</a>
+            </p>
+          </div>
+
           <!-- Mortgage Interest Impact -->
           <div class="result-section">
             <h3>Mortgage Interest Impact</h3>
@@ -283,7 +320,7 @@
             </div>
 
             <p style="margin-top:1rem; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
-              This shows the impact of the Section 24 mortgage interest restriction for higher rate taxpayers. Under the old rules, mortgage interest was deducted from rental income before tax. Under current rules, you pay tax on the full rental profit and receive a 20% tax credit instead.
+              This shows the impact of the Section 24 mortgage interest restriction for higher rate taxpayers. Under the old rules, mortgage interest was deducted from rental income before tax. Under current rules, you pay tax on the full rental profit and receive a tax credit instead (20%, or 24% from April 2027).
             </p>
           </div>
 
@@ -378,7 +415,7 @@
 
     <!-- Related analysis -->
     <section class="container" style="margin-top:2rem;">
-      <p style="font-size:0.9rem; color:var(--text-muted);">Related analysis: <a href="../blog/mtd-income-tax-2026.html" style="color:var(--accent);">MTD: What You Must Do</a> &middot; <a href="../blog/mileage-allowance-2026-27.html" style="color:var(--accent);">Mileage Allowance: The New 55p Rate</a></p>
+      <p style="font-size:0.9rem; color:var(--text-muted);">Related analysis: <a href="../blog/mtd-income-tax-2026.html" style="color:var(--accent);">MTD: What You Must Do</a> &middot; <a href="../blog/mileage-allowance-2026-27.html" style="color:var(--accent);">Mileage Allowance: The New 55p Rate</a> &middot; <a href="../blog/property-savings-tax-rise-2027.html" style="color:var(--accent);">Property Tax Rise: April 2027</a></p>
     </section>
 
     <!-- Assumptions -->
@@ -391,6 +428,7 @@
         <div class="collapsible-body">
           <ul style="font-size:0.85rem; color:var(--text-muted); line-height:1.9; padding-left:1.2rem;">
             <li><strong>Section 24 mortgage interest:</strong> Finance costs are restricted to a 20% basic-rate tax credit. This applies to all individual landlords but <em>not</em> to limited companies holding property. <a href="https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Mortgage interest restriction &rarr;</a></li>
+            <li><strong>2027/28 property rates:</strong> From 6 April 2027, property income has its own rates of 24%, 44% and 49% and mortgage interest relief is given at 24%, as announced at Budget 2026 and still to be legislated. The Personal Allowance and pension relief are set against your other income first, and rental profit is taxed after it. Bands and the Personal Allowance are unchanged. Scottish 2027/28 property rates are not included yet. <a href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">GOV.UK: 2027/28 rates and allowances &rarr;</a></li>
             <li><strong>Allowable expenses:</strong> Only qualifying property expenses (repairs, letting fees, insurance etc.) are deductible. Improvements are capital expenditure and not allowable against rental income. <a href="https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income#expenses" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Allowable property expenses &rarr;</a></li>
             <li><strong>CGT on property:</strong> Residential property CGT rates are 18% (basic) and 24% (higher). You must report and pay within 60 days of completion. Private residence relief may apply to your main home. <a href="https://www.gov.uk/tax-sell-property" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: CGT on property &rarr;</a></li>
             <li><strong>Furnished holiday lets:</strong> The tax advantages for furnished holiday lettings were removed from April 2025. This calculator treats all rental income the same. <a href="https://www.gov.uk/government/publications/furnished-holiday-lettings-tax-regime-abolition" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Furnished holiday lets &rarr;</a></li>
@@ -443,6 +481,7 @@
       RATES
     } from '../js/tax-engine.js';
     import { calcCombinedStudentLoans } from '../js/student-loans.js';
+    import { calcTaxByType, calcFinanceCostRelief } from '../js/tax-2027.js';
     import { getWarnings } from '../js/warnings.js';
     import { renderCalendar } from '../js/calendar.js';
     import { downloadICS } from '../js/ical-export.js';
@@ -474,6 +513,25 @@
       });
     }
 
+    // ── 2027/28: property income has its own rates (England, Wales and NI) ──
+    // Reliefs and the Personal Allowance are set against other income first, then rental profit.
+    function tax2728(rentalProfit, otherIncome, pension, mortgageInterest, deductInterest = false) {
+      const otherNet = Math.max(0, otherIncome - pension);
+      const profit = deductInterest ? Math.max(0, rentalProfit - mortgageInterest) : rentalProfit;
+      const propertyNet = Math.max(0, profit - Math.max(0, pension - otherIncome));
+      const t = calcTaxByType({ other: otherNet, property: propertyNet }, '2027/28');
+      const incomeAbovePA = Math.max(0, otherNet + propertyNet - t.personalAllowance);
+      const relief = deductInterest
+        ? { relief: 0, carriedForward: 0 }
+        : calcFinanceCostRelief(mortgageInterest, rentalProfit, incomeAbovePA, '2027/28');
+      return {
+        grossTax: t.tax,
+        personalAllowance: t.personalAllowance,
+        relief,
+        netTax: Math.max(0, t.tax - relief.relief),
+      };
+    }
+
     // ── Main Calculation ──
     function calcFn() {
       // Read inputs
@@ -486,6 +544,14 @@
       const studentLoan1 = getSelectValue('studentLoan1', 'none');
       const studentLoan2 = getSelectValue('studentLoan2', 'none');
       const pension = getNumericInput('pensionContribution');
+
+      // Tax year: 2027/28 is for England, Wales and NI only (Scottish rates not in yet)
+      const yearSelect = document.getElementById('taxYear');
+      const option2728 = yearSelect.querySelector('option[value="2027/28"]');
+      option2728.disabled = isScottish;
+      if (isScottish && yearSelect.value === '2027/28') yearSelect.value = '2026/27';
+      const is2728 = yearSelect.value === '2027/28';
+      showIf('taxYearScotNote', isScottish);
 
       // Build student loan plans array
       const studentLoanPlans = [];
@@ -508,11 +574,24 @@
       // property profits and income above the Personal Allowance (GOV.UK). The rest is carried forward.
       const incomeAbovePA = Math.max(0, taxableIncome - taxResult.personalAllowance);
       const relievableInterest = Math.min(mortgageInterest, rentalProfit, incomeAbovePA);
-      const mortgageCredit = relievableInterest * 0.20;
-      const interestCarriedForward = Math.max(0, mortgageInterest - relievableInterest);
+      const mortgageCredit2627 = relievableInterest * 0.20;
+      const netTax2627 = Math.max(0, taxResult.tax - mortgageCredit2627);
 
-      // 6. Net tax after credit
-      const netTax = Math.max(0, taxResult.tax - mortgageCredit);
+      // 2027/28 on the same figures (England, Wales and NI)
+      const y28 = isScottish ? null : tax2728(rentalProfit, otherIncome, pension, mortgageInterest);
+
+      // 6. Figures for the chosen tax year
+      const grossTax = is2728 ? y28.grossTax : taxResult.tax;
+      const mortgageCredit = is2728 ? y28.relief.relief : mortgageCredit2627;
+      const interestCarriedForward = is2728
+        ? y28.relief.carriedForward
+        : Math.max(0, mortgageInterest - relievableInterest);
+      const netTax = is2728 ? y28.netTax : netTax2627;
+
+      // Marginal rate in 2027/28: the extra tax on another £100 of rent
+      const marginalRate = is2728
+        ? (tax2728(rentalProfit + 100, otherIncome, pension, mortgageInterest).netTax - y28.netTax) / 100
+        : taxResult.marginalRate;
 
       // 7. Student loan on total income
       const studentLoan = calcCombinedStudentLoans(totalIncome, studentLoanPlans);
@@ -526,13 +605,14 @@
       const effectiveRate = totalIncome > 0 ? totalDeductions / totalIncome : 0;
 
       // 10. Personal allowance
-      const personalAllowance = calcPersonalAllowance(taxableIncome);
+      const personalAllowance = is2728 ? y28.personalAllowance : calcPersonalAllowance(taxableIncome);
 
       // ── Mortgage interest impact comparison ──
       // Old rules: mortgage interest deducted from income before tax
       const oldTaxableIncome = Math.max(0, totalIncome - mortgageInterest - pension);
-      const oldTaxResult = calcIncomeTax(oldTaxableIncome, isScottish);
-      const oldTax = oldTaxResult.tax;
+      const oldTax = is2728
+        ? tax2728(rentalProfit, otherIncome, pension, mortgageInterest, true).netTax
+        : calcIncomeTax(oldTaxableIncome, isScottish).tax;
 
       // New rules: tax on full income minus 20% credit
       const newTax = netTax;
@@ -578,7 +658,9 @@
       setResult('resTotalIncome', totalIncome, { format: 'currency' });
       setResult('resPension', pension, { format: 'currency' });
       setResult('resPA', personalAllowance, { format: 'currency' });
-      setResult('resTax', taxResult.tax, { format: 'currency' });
+      setResult('resTax', grossTax, { format: 'currency' });
+      setResult('resMortRateLabel', is2728 ? '24%' : '20%', { format: 'text' });
+      setResult('resMortRateNote', is2728 ? '24%' : '20%', { format: 'text' });
       setResult('resMortCredit', mortgageCredit, { format: 'currency' });
       showIf('mortCarryNote', interestCarriedForward > 0);
       setResult('mortCarryAmount', interestCarriedForward, { format: 'currency' });
@@ -587,7 +669,21 @@
       setResult('resTotalYear', takeHome, { format: 'currency' });
       setResult('resTotalMonth', takeHomeMonthly, { format: 'currency' });
       setResult('resEffective', effectiveRate, { format: 'percent' });
-      setResult('resMarginal', taxResult.marginalRate, { format: 'percent' });
+      setResult('resMarginal', marginalRate, { format: 'percent' });
+
+      // April 2027 change on the same figures (not shown for Scottish taxpayers yet)
+      showIf('yearCompare', !isScottish && rentalProfit > 0);
+      if (y28) {
+        const change = y28.netTax - netTax2627;
+        setResult('resTax2627', netTax2627, { format: 'currency' });
+        setResult('resTax2728', y28.netTax, { format: 'currency' });
+        setResult('resTaxChange', change, { format: 'currency' });
+        const changeEl = document.getElementById('resTaxChange');
+        if (changeEl) {
+          changeEl.textContent = (change > 0 ? '+' : '') + changeEl.textContent;
+          changeEl.style.color = change > 0 ? 'var(--color-red, #ef4444)' : '';
+        }
+      }
 
       // Mortgage Interest Impact
       setResult('resOldTax', oldTax, { format: 'currency' });
@@ -643,7 +739,7 @@
             { label: 'Approx. tax saved at your marginal rate', amount: claim * ctx.marginalRate },
           ];
         },
-      }, { marginalRate: taxResult.marginalRate || 0 });
+      }, { marginalRate: marginalRate || 0 });
 
       // Mobile summary
       updateMobileSummary(takeHome, takeHomeMonthly);
