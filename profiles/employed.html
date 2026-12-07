@@ -141,12 +141,30 @@
           <div class="result-section">
             <h3>Income</h3>
 
-            <div class="form-group">
-              <label for="grossSalary">Annual Gross Salary</label>
-              <div class="input-prefix">
-                <input type="text" id="grossSalary" placeholder="55,000" inputmode="numeric">
+            <div class="pay-row">
+              <div class="form-group">
+                <label for="grossSalary">Gross Pay</label>
+                <div class="input-prefix">
+                  <input type="text" id="grossSalary" placeholder="55,000" inputmode="decimal">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="payPeriod">Paid per</label>
+                <select id="payPeriod" autocomplete="off">
+                  <option value="year" selected>Year</option>
+                  <option value="month">Month</option>
+                  <option value="week">Week</option>
+                  <option value="hour">Hour</option>
+                </select>
               </div>
             </div>
+
+            <div class="form-group" id="hoursGroup" style="display:none;">
+              <label for="hoursPerWeek">Hours per week</label>
+              <input type="text" id="hoursPerWeek" placeholder="37.5" inputmode="decimal">
+            </div>
+
+            <p class="pay-note" id="payPeriodNote" style="display:none;"></p>
 
             <div class="form-group">
               <label class="checkbox-group">
@@ -343,6 +361,29 @@
             </div>
           </div>
 
+          <!-- Pay by period -->
+          <div class="result-section">
+            <h3>Your Pay by Period</h3>
+            <div class="period-table-wrap">
+              <table class="period-table">
+                <caption class="sr-only">Your pay, tax and take-home by year, month and week</caption>
+                <thead>
+                  <tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Year</th><th scope="col">Month</th><th scope="col">Week</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-period-row="gross"><th scope="row">Gross pay</th><td></td><td></td><td></td></tr>
+                  <tr data-period-row="sacrifice" data-optional><th scope="row">Salary sacrifice</th><td></td><td></td><td></td></tr>
+                  <tr data-period-row="tax"><th scope="row">Income Tax</th><td></td><td></td><td></td></tr>
+                  <tr data-period-row="ni"><th scope="row">National Insurance</th><td></td><td></td><td></td></tr>
+                  <tr data-period-row="loan" data-optional><th scope="row">Student loan</th><td></td><td></td><td></td></tr>
+                  <tr data-period-row="bik" data-optional><th scope="row">Company car tax</th><td></td><td></td><td></td></tr>
+                  <tr data-period-row="takeHome" class="period-total"><th scope="row">Take-home</th><td></td><td></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="pay-note">Month and week are the yearly figures divided by 12 and 52. Your payslip works out tax and National Insurance each pay period, so it can differ slightly. <a href="#payslip-differences">Why your payslip might not match</a></p>
+          </div>
+
           <!-- BIK Breakdown (hidden unless car) -->
           <div class="result-section" id="bikBreakdown" style="display:none;">
             <h3>Company Car BIK Breakdown</h3>
@@ -423,7 +464,7 @@
         <h2>How Your Take-Home Pay Is Worked Out</h2>
         <p>The calculator above follows the same steps as a payroll, using the 2026/27 rates published on GOV.UK.</p>
         <ol>
-          <li><strong>Start with your gross salary</strong> for the year.</li>
+          <li><strong>Start with your gross salary</strong> for the year. If you enter pay per month, week or hour, the calculator first turns it into a yearly figure (12 months or 52 weeks a year).</li>
           <li><strong>Take off any salary sacrifice</strong>, such as pension, cycle to work or an electric car lease. Tax and National Insurance are worked out on what is left.</li>
           <li><strong>Apply your Personal Allowance.</strong> The first &pound;12,570 is tax-free. It falls by &pound;1 for every &pound;2 of adjusted net income over &pound;100,000.</li>
           <li><strong>Work out Income Tax</strong> on the rest, band by band (tables below).</li>
@@ -491,7 +532,7 @@
           </table>
         </div>
 
-        <h3>Why your payslip might not match</h3>
+        <h3 id="payslip-differences">Why your payslip might not match</h3>
         <ul>
           <li><strong>Your tax code.</strong> 1257L is the code most people with one job or pension have. Company benefits, such as medical insurance, can reduce your tax-free amount and change your code. If you start a job and your new employer does not know your previous income, you may be on an emergency tax code, ending in W1, M1, X or NONCUM. Then your tax is worked out on that week or month&rsquo;s pay only. <a href="https://www.gov.uk/tax-codes" target="_blank" rel="noopener noreferrer">GOV.UK: Tax codes &rarr;</a></li>
           <li><strong>Pay period.</strong> National Insurance thresholds are set per week or per month (&pound;242 to &pound;967 a week, &pound;1,048 to &pound;4,189 a month), so a month with a bonus or overtime can show more National Insurance than an even share of the yearly figure.</li>
@@ -587,13 +628,14 @@
 
   <!-- Calculator Script -->
   <script type="module">
-    import { formatCurrency, formatPercent } from '../js/tax-engine.js';
+    import { formatCurrency, formatCurrencyPence, formatPercent } from '../js/tax-engine.js';
     import { calcSalarySacrifice, calcBiKTax } from '../js/salary-sacrifice.js';
     import { getWarnings } from '../js/warnings.js';
     import { renderCalendar } from '../js/calendar.js';
     import { downloadICS } from '../js/ical-export.js';
     import { getRecommendations, renderAffiliates } from '../js/affiliate.js';
     import { renderMileageBox, approvedMileage } from '../js/mileage-box.js';
+    import { toYearly, perPeriod } from '../js/pay-period.js';
     import {
       setupTheme,
       setupCollapsibles,
@@ -679,8 +721,24 @@
 
     // ── Main Calculation ──
     function calcFn() {
-      // Read inputs
-      const grossSalary = getNumericInput('grossSalary');
+      // Read inputs: pay per year, month, week or hour, turned into a yearly figure
+      const payPeriod = getSelectValue('payPeriod', 'year');
+      const enteredPay = getNumericInput('grossSalary');
+      const hoursPerWeek = getNumericInput('hoursPerWeek');
+      const grossSalary = toYearly(enteredPay, payPeriod, hoursPerWeek);
+      showIf('hoursGroup', payPeriod === 'hour');
+      const payNote = document.getElementById('payPeriodNote');
+      if (payNote) {
+        let note = '';
+        if (payPeriod === 'hour' && enteredPay > 0 && !(hoursPerWeek > 0)) {
+          note = 'Enter your hours per week to see your results.';
+        } else if (payPeriod !== 'year' && grossSalary > 0) {
+          const how = { month: '12 months', week: '52 weeks', hour: `${hoursPerWeek} hours a week for 52 weeks` }[payPeriod];
+          note = `That is ${formatCurrency(grossSalary)} a year (${how}).`;
+        }
+        payNote.textContent = note;
+        payNote.style.display = note ? '' : 'none';
+      }
       const isScottish = getCheckbox('isScottish');
       const hasChildcare = getCheckbox('hasChildcare');
       const studentLoan1 = getSelectValue('studentLoan1', 'none');
@@ -746,6 +804,25 @@
       setResult('resTotalMonth', scenarioA.takeHomeMonthly, { format: 'currency' });
       setResult('resEffective', scenarioA.effectiveRate, { format: 'percent' });
       setResult('resMarginal', scenarioA.marginalRate, { format: 'percent' });
+
+      // Pay by period table
+      const periodRows = {
+        gross: grossSalary,
+        sacrifice: scenarioA.totalSacrifice,
+        tax: scenarioA.incomeTax,
+        ni: scenarioA.nationalInsurance,
+        loan: scenarioA.studentLoan.total,
+        bik: scenarioA.bikInfo ? scenarioA.bikInfo.bikTax : 0,
+        takeHome: scenarioA.takeHome,
+      };
+      Object.entries(periodRows).forEach(([key, yearly]) => {
+        const row = document.querySelector(`[data-period-row="${key}"]`);
+        if (!row) return;
+        row.style.display = row.hasAttribute('data-optional') && !(yearly > 0) ? 'none' : '';
+        const p = perPeriod(yearly);
+        const cells = row.querySelectorAll('td');
+        [p.year, p.month, p.week].forEach((v, i) => { cells[i].textContent = formatCurrencyPence(v); });
+      });
 
       // BIK rows
       const hasBiK = scenarioA.bikInfo !== null;

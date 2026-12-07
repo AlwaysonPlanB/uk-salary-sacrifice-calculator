@@ -1789,3 +1789,87 @@ main p a, main li a, .warning a {
 .guide a {
   color: var(--accent);
 }
+
+/* Employed: pay period input and results by period */
+.pay-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8.5rem;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.pay-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.pay-note a {
+  color: var(--accent);
+}
+
+.results-column {
+  min-width: 0;
+}
+
+.period-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.period-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.period-table th,
+.period-table td {
+  padding: 0.5rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.period-table thead th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-bottom: 2px solid var(--border);
+  text-align: right;
+}
+
+.period-table tbody th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.period-table td {
+  text-align: right;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.period-table .period-total th,
+.period-table .period-total td {
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: none;
+  border-top: 2px solid var(--border);
+}
+
+@media (max-width: 480px) {
+  .period-table {
+    font-size: 0.8rem;
+  }
+
+  .period-table th,
+  .period-table td {
+    padding: 0.45rem 0.3rem;
+  }
+
+  .period-table tbody th {
+    white-space: normal;
+  }
+}
