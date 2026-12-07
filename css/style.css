@@ -1694,3 +1694,98 @@ main p a, main li a, .warning a {
   line-height: 1.7;
   color: var(--text-muted);
 }
+
+/* ---------- Guide sections on calculator pages ---------- */
+.guide h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.guide p,
+.guide li {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.guide p {
+  margin: 0 0 0.75rem;
+}
+
+.guide ol,
+.guide ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.guide ol {
+  list-style: decimal;
+}
+
+.guide ul {
+  list-style: disc;
+}
+
+.guide li {
+  margin-bottom: 0.4rem;
+}
+
+.guide li strong,
+.guide p strong {
+  color: var(--text);
+}
+
+.result-section.guide h3,
+.guide .result-section h3 {
+  font-size: 1rem;
+  margin: 1.75rem 0 0.6rem;
+  padding: 0;
+  border: none;
+  color: var(--text-heading);
+}
+
+.guide-example {
+  background: var(--accent-bg);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.guide .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 0 0.5rem;
+}
+
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.guide th {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.guide td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.guide-note {
+  font-size: 0.82rem !important;
+}
+
+.guide a {
+  color: var(--accent);
+}

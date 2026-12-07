@@ -98,3 +98,10 @@ To undo everything, see `docs/REVERT-live-backup-2026-10-21.md`.
 | S2 | index.html, profiles/employed.html (FAQ text) | Figures re-checked against GOV.UK (rates and thresholds for employers 2026 to 2027). Wording corrected: "Most contractors..." (unverifiable) now "Two salary levels are often compared"; "2%" now "2 percentage points"; "savings show up in your take-home pay" now "take-home pay falls by less than the amount you sacrifice"; England, Wales and Northern Ireland added where Scottish rates differ; one em dash removed |
 | S3 | index.html | Card for the April 2027 property and savings article; April 2026 banner says "2 percentage points" |
 | S4 | profiles/landlord.html, profiles/investor.html | Tax year select fixed to 2026/27 by default (`selected`, `autocomplete="off"`), so a browser cannot restore an earlier 2027/28 choice on refresh |
+
+## Employed page guide (branch `feature/employed-explainer`)
+
+| ID | File | Change |
+|:-|:-|:-|
+| G1 | profiles/employed.html, css/style.css | The collapsed "2026/27 Tax Rates Reference" is replaced by a visible guide: how take-home pay is worked out (7 steps and a £35,000 example matching the engine), Income Tax tables for England, Wales and NI and for Scotland, employee NI table, student loan thresholds, why a payslip can differ (tax code and emergency codes, pay period, relief at source, other benefits), what the employer pays (15% NI above £5,000, automatic enrolment minimums). Every figure from GOV.UK (Income Tax rates, rates and thresholds for employers 2026 to 2027, tax codes, workplace pensions, pension tax relief) or gov.scot (rates and bands 2026 to 2027). Existing annual allowance and EV figures kept. Lighthouse: accessibility, best practices and SEO 100 |
+| G2 | profiles/employed.html | "Rates checked against GOV.UK: December 2026" |
