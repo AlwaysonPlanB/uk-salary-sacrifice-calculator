@@ -112,3 +112,13 @@ To undo everything, see `docs/REVERT-live-backup-2026-10-21.md`.
 |:-|:-|:-|
 | P1 | profiles/employed.html, js/pay-period.js, tests/pay-period-checks.mjs | Pay can be entered per year (default, unchanged behaviour), month, week or hour (with hours per week). Yearly pay = month x 12, week x 52, hour x hours x 52; a note shows the yearly figure. Hourly with no hours shows a prompt and no results. Pension, cycle and EV inputs stay per year. 18 checks |
 | P2 | profiles/employed.html, css/style.css | New "Your Pay by Period" card: gross pay, salary sacrifice, Income Tax, NI, student loan, company car tax (optional rows hidden at zero) and take-home by year, month and week, to the penny, with a note linking to "Why your payslip might not match". Guide step 1 explains the conversion. Fits 360px phones for typical pay (scrolls inside its card for six-figure weekly pay). Lighthouse: accessibility, best practices and SEO 100 |
+
+## Employed bonus, overtime and State Pension age (branch `feature/bonus-spa`)
+
+| ID | File | Change |
+|:-|:-|:-|
+| B1 | profiles/employed.html | Bonus and overtime (£ per year) added to gross pay for Income Tax, NI, student loan, warnings and the period table; "Total gross pay" note; breakdown label "Gross Pay". GOV.UK (PAYE and payroll for employers): bonuses are pay, with tax and NI deducted |
+| B2 | profiles/employed.html | Tick box "My pension percentages also apply to bonus and overtime", ticked by default (user decision 9 Dec 2026), shown when pension is a % and bonus or overtime is entered. GOV.UK (Workplace pensions): depends on the scheme; most automatic enrolment schemes use total earnings including bonuses and overtime |
+| B3 | js/salary-sacrifice.js, profiles/employed.html, tests/bonus-spa-checks.mjs | "I'm over State Pension age": employee NI 0 in both scenarios (so no NI saving from salary sacrifice), Income Tax and student loan unchanged; note that the employer still pays employer NI and proof of age is needed; NI category note switches to category C. GOV.UK (What to do when an employee reaches State Pension age; Tax and National Insurance after State Pension age). 13 checks |
+| B4 | profiles/employed.html | Guide: step 1 includes bonus and overtime; NI step says none over State Pension age |
+| B5 | sitemap.xml | lastmod for / (2026-12-06) and Employed (2026-12-09) brought up to date |

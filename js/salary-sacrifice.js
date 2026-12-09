@@ -82,6 +82,7 @@ export function calcBiKTax(details, marginalRate) {
  * @param {string[]} [input.studentLoanPlans=[]]
  * @param {boolean}  [input.isScottish=false]
  * @param {object}   [input.bikDetails=null]
+ * @param {boolean}  [input.overStatePensionAge=false] - employee NI stops at State Pension age (GOV.UK, category C)
  * @returns {object} { scenarioA, scenarioB, comparison, pensionCheck }
  */
 export function calcSalarySacrifice(input) {
@@ -96,6 +97,7 @@ export function calcSalarySacrifice(input) {
     studentLoanPlans = [],
     isScottish = false,
     bikDetails = null,
+    overStatePensionAge = false,
   } = input;
 
   const totalSacrifice =
@@ -106,7 +108,7 @@ export function calcSalarySacrifice(input) {
   const reducedGross = grossSalary - totalSacrifice;
 
   const taxA = calcIncomeTax(reducedGross, isScottish);
-  const niA = calcEmployeeNI(reducedGross);
+  const niA = overStatePensionAge ? 0 : calcEmployeeNI(reducedGross);
   const studentLoanA = calcCombinedStudentLoans(reducedGross, studentLoanPlans);
 
   let bikTaxA = 0;
@@ -123,7 +125,7 @@ export function calcSalarySacrifice(input) {
   /* ---- Scenario B: WITHOUT salary sacrifice ---- */
 
   const taxB = calcIncomeTax(grossSalary, isScottish);
-  const niB = calcEmployeeNI(grossSalary);
+  const niB = overStatePensionAge ? 0 : calcEmployeeNI(grossSalary);
   const studentLoanB = calcCombinedStudentLoans(grossSalary, studentLoanPlans);
 
   const postTaxDeductions =
