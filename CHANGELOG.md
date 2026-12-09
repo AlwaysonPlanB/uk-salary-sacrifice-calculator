@@ -122,3 +122,10 @@ To undo everything, see `docs/REVERT-live-backup-2026-10-21.md`.
 | B3 | js/salary-sacrifice.js, profiles/employed.html, tests/bonus-spa-checks.mjs | "I'm over State Pension age": employee NI 0 in both scenarios (so no NI saving from salary sacrifice), Income Tax and student loan unchanged; note that the employer still pays employer NI and proof of age is needed; NI category note switches to category C. GOV.UK (What to do when an employee reaches State Pension age; Tax and National Insurance after State Pension age). 13 checks |
 | B4 | profiles/employed.html | Guide: step 1 includes bonus and overtime; NI step says none over State Pension age |
 | B5 | sitemap.xml | lastmod for / (2026-12-06) and Employed (2026-12-09) brought up to date |
+
+## Internal links (branch `feature/internal-links`)
+
+| ID | File | Change |
+|:-|:-|:-|
+| L1 | profiles/*.html | "Other calculators" line under "Related analysis": each calculator links the other 6 (each calculator now has 14 internal pages linking to it, was 2 to 7) |
+| L2 | blog/*.html | "Also available" lists every calculator not in the article's main buttons (added to mileage, MTD and April 2027 articles); new "Related reading" line with 2 related articles |
