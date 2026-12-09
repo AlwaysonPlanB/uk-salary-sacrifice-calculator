@@ -5,6 +5,7 @@
 
 import { calcIncomeTax, calcEmployeeNI, calcTaperedAA, RATES } from './tax-engine.js';
 import { calcCombinedStudentLoans } from './student-loans.js';
+import { calcIncomeTaxWithCode } from './tax-code.js';
 
 /* ------------------------------------------------------------------ */
 /*  Helper                                                            */
@@ -83,6 +84,7 @@ export function calcBiKTax(details, marginalRate) {
  * @param {boolean}  [input.isScottish=false]
  * @param {object}   [input.bikDetails=null]
  * @param {boolean}  [input.overStatePensionAge=false] - employee NI stops at State Pension age (GOV.UK, category C)
+ * @param {object}   [input.taxCode=null] - a valid result of parseTaxCode; tax then follows the code as payroll does
  * @returns {object} { scenarioA, scenarioB, comparison, pensionCheck }
  */
 export function calcSalarySacrifice(input) {
@@ -98,7 +100,12 @@ export function calcSalarySacrifice(input) {
     isScottish = false,
     bikDetails = null,
     overStatePensionAge = false,
+    taxCode = null,
   } = input;
+
+  const useCode = taxCode?.valid === true;
+  const incomeTaxOn = (pay) =>
+    useCode ? calcIncomeTaxWithCode(pay, taxCode) : calcIncomeTax(pay, isScottish);
 
   const totalSacrifice =
     personalPension + cycleToWork + additionalPension + evLease + otherSacrifice;
@@ -107,7 +114,7 @@ export function calcSalarySacrifice(input) {
 
   const reducedGross = grossSalary - totalSacrifice;
 
-  const taxA = calcIncomeTax(reducedGross, isScottish);
+  const taxA = incomeTaxOn(reducedGross);
   const niA = overStatePensionAge ? 0 : calcEmployeeNI(reducedGross);
   const studentLoanA = calcCombinedStudentLoans(reducedGross, studentLoanPlans);
 
@@ -124,7 +131,7 @@ export function calcSalarySacrifice(input) {
 
   /* ---- Scenario B: WITHOUT salary sacrifice ---- */
 
-  const taxB = calcIncomeTax(grossSalary, isScottish);
+  const taxB = incomeTaxOn(grossSalary);
   const niB = overStatePensionAge ? 0 : calcEmployeeNI(grossSalary);
   const studentLoanB = calcCombinedStudentLoans(grossSalary, studentLoanPlans);
 
@@ -160,6 +167,7 @@ export function calcSalarySacrifice(input) {
       personalAllowance: taxA.personalAllowance,
       incomeTax: taxA.tax,
       taxBreakdown: taxA.breakdown,
+      taxCodeCapped: taxA.capped === true,
       nationalInsurance: niA,
       studentLoan: studentLoanA,
       bikTax: bikTaxA,
