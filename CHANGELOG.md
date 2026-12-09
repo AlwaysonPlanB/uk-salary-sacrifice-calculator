@@ -105,3 +105,10 @@ To undo everything, see `docs/REVERT-live-backup-2026-10-21.md`.
 |:-|:-|:-|
 | G1 | profiles/employed.html, css/style.css | The collapsed "2026/27 Tax Rates Reference" is replaced by a visible guide: how take-home pay is worked out (7 steps and a £35,000 example matching the engine), Income Tax tables for England, Wales and NI and for Scotland, employee NI table, student loan thresholds, why a payslip can differ (tax code and emergency codes, pay period, relief at source, other benefits), what the employer pays (15% NI above £5,000, automatic enrolment minimums). Every figure from GOV.UK (Income Tax rates, rates and thresholds for employers 2026 to 2027, tax codes, workplace pensions, pension tax relief) or gov.scot (rates and bands 2026 to 2027). Existing annual allowance and EV figures kept. Lighthouse: accessibility, best practices and SEO 100 |
 | G2 | profiles/employed.html | "Rates checked against GOV.UK: December 2026" |
+
+## Employed pay period (branch `feature/pay-period`)
+
+| ID | File | Change |
+|:-|:-|:-|
+| P1 | profiles/employed.html, js/pay-period.js, tests/pay-period-checks.mjs | Pay can be entered per year (default, unchanged behaviour), month, week or hour (with hours per week). Yearly pay = month x 12, week x 52, hour x hours x 52; a note shows the yearly figure. Hourly with no hours shows a prompt and no results. Pension, cycle and EV inputs stay per year. 18 checks |
+| P2 | profiles/employed.html, css/style.css | New "Your Pay by Period" card: gross pay, salary sacrifice, Income Tax, NI, student loan, company car tax (optional rows hidden at zero) and take-home by year, month and week, to the penny, with a note linking to "Why your payslip might not match". Guide step 1 explains the conversion. Fits 360px phones for typical pay (scrolls inside its card for six-figure weekly pay). Lighthouse: accessibility, best practices and SEO 100 |
