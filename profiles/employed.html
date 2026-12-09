@@ -166,6 +166,31 @@
 
             <p class="pay-note" id="payPeriodNote" style="display:none;"></p>
 
+            <div class="pay-row pay-row-even">
+              <div class="form-group">
+                <label for="bonus">Bonus (&pound; per year)</label>
+                <div class="input-prefix">
+                  <input type="text" id="bonus" placeholder="0" inputmode="decimal">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="overtime">Overtime (&pound; per year)</label>
+                <div class="input-prefix">
+                  <input type="text" id="overtime" placeholder="0" inputmode="decimal">
+                </div>
+              </div>
+            </div>
+
+            <p class="pay-note" id="totalPayNote" style="display:none;"></p>
+
+            <div class="form-group">
+              <label class="checkbox-group">
+                <input type="checkbox" id="overSPA">
+                I&rsquo;m over State Pension age
+              </label>
+              <p class="pay-note" id="spaNote" style="display:none;">You pay no employee National Insurance. Income Tax and student loan repayments carry on, and your employer still pays employer National Insurance. Show your employer proof of your age, such as your passport or birth certificate. <a href="https://www.gov.uk/tax-national-insurance-after-state-pension-age" target="_blank" rel="noopener noreferrer">GOV.UK: Tax and National Insurance after State Pension age &rarr;</a></p>
+            </div>
+
             <div class="form-group">
               <label class="checkbox-group">
                 <input type="checkbox" id="isScottish">
@@ -236,6 +261,14 @@
               <div class="input-suffix-percent" id="employerPensionPrefix">
                 <input type="text" id="employerPension" placeholder="3" inputmode="numeric">
               </div>
+            </div>
+
+            <div class="form-group" id="pensionOnBonusGroup" style="display:none;">
+              <label class="checkbox-group">
+                <input type="checkbox" id="pensionOnBonus" checked autocomplete="off">
+                My pension percentages also apply to bonus and overtime
+              </label>
+              <p class="pay-note">This depends on your pension scheme. In most automatic enrolment schemes, pension contributions are based on total earnings, including bonuses and overtime (GOV.UK).</p>
             </div>
           </div>
 
@@ -314,7 +347,7 @@
             <h3>Tax Breakdown (With Salary Sacrifice)</h3>
 
             <div class="result-row">
-              <span class="label">Gross Salary</span>
+              <span class="label">Gross Pay</span>
               <span class="value" id="resGross">&pound;0</span>
             </div>
             <div class="result-row negative">
@@ -337,7 +370,7 @@
               <span class="label">National Insurance</span>
               <span class="value" id="resNI">&minus;&pound;0</span>
             </div>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem; margin-bottom:0;">NI uses Category A (standard employee) rates. Different rates apply for other categories. <a href="https://www.gov.uk/national-insurance-rates-letters" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: NI categories &rarr;</a></p>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem; margin-bottom:0;"><span id="niCategoryNote">NI uses Category A (standard employee) rates.</span> Different rates apply for other categories. <a href="https://www.gov.uk/national-insurance-rates-letters" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: NI categories &rarr;</a></p>
             <div class="result-row negative">
               <span class="label">Student Loan</span>
               <span class="value" id="resStudentLoan">&minus;&pound;0</span>
@@ -464,11 +497,11 @@
         <h2>How Your Take-Home Pay Is Worked Out</h2>
         <p>The calculator above follows the same steps as a payroll, using the 2026/27 rates published on GOV.UK.</p>
         <ol>
-          <li><strong>Start with your gross salary</strong> for the year. If you enter pay per month, week or hour, the calculator first turns it into a yearly figure (12 months or 52 weeks a year).</li>
+          <li><strong>Start with your gross pay</strong> for the year, including any bonus and overtime. If you enter pay per month, week or hour, the calculator first turns it into a yearly figure (12 months or 52 weeks a year).</li>
           <li><strong>Take off any salary sacrifice</strong>, such as pension, cycle to work or an electric car lease. Tax and National Insurance are worked out on what is left.</li>
           <li><strong>Apply your Personal Allowance.</strong> The first &pound;12,570 is tax-free. It falls by &pound;1 for every &pound;2 of adjusted net income over &pound;100,000.</li>
           <li><strong>Work out Income Tax</strong> on the rest, band by band (tables below).</li>
-          <li><strong>Work out employee National Insurance:</strong> 8% on earnings between &pound;12,570 and &pound;50,270 a year, then 2% above.</li>
+          <li><strong>Work out employee National Insurance:</strong> 8% on earnings between &pound;12,570 and &pound;50,270 a year, then 2% above. If you are over State Pension age, you pay none.</li>
           <li><strong>Take off student loan repayments</strong> if you have a plan: a percentage of your earnings above your plan&rsquo;s threshold.</li>
           <li><strong>What is left is your take-home pay.</strong></li>
         </ol>
@@ -725,19 +758,41 @@
       const payPeriod = getSelectValue('payPeriod', 'year');
       const enteredPay = getNumericInput('grossSalary');
       const hoursPerWeek = getNumericInput('hoursPerWeek');
-      const grossSalary = toYearly(enteredPay, payPeriod, hoursPerWeek);
+      const basicPay = toYearly(enteredPay, payPeriod, hoursPerWeek);
       showIf('hoursGroup', payPeriod === 'hour');
       const payNote = document.getElementById('payPeriodNote');
       if (payNote) {
         let note = '';
         if (payPeriod === 'hour' && enteredPay > 0 && !(hoursPerWeek > 0)) {
           note = 'Enter your hours per week to see your results.';
-        } else if (payPeriod !== 'year' && grossSalary > 0) {
+        } else if (payPeriod !== 'year' && basicPay > 0) {
           const how = { month: '12 months', week: '52 weeks', hour: `${hoursPerWeek} hours a week for 52 weeks` }[payPeriod];
-          note = `That is ${formatCurrency(grossSalary)} a year (${how}).`;
+          note = `That is ${formatCurrency(basicPay)} a year (${how}).`;
         }
         payNote.textContent = note;
         payNote.style.display = note ? '' : 'none';
+      }
+
+      // Bonus and overtime (per year) are pay: taxed with the salary (GOV.UK, PAYE and payroll for employers)
+      const bonus = Math.max(0, getNumericInput('bonus'));
+      const overtime = Math.max(0, getNumericInput('overtime'));
+      const extraPay = bonus + overtime;
+      const grossSalary = basicPay + extraPay;
+      const totalNote = document.getElementById('totalPayNote');
+      if (totalNote) {
+        const showTotal = extraPay > 0 && basicPay > 0;
+        totalNote.textContent = showTotal ? `Total gross pay: ${formatCurrency(grossSalary)} a year.` : '';
+        totalNote.style.display = showTotal ? '' : 'none';
+      }
+
+      // Over State Pension age: no employee NI (GOV.UK, category C)
+      const overStatePensionAge = getCheckbox('overSPA');
+      showIf('spaNote', overStatePensionAge);
+      const niCategoryNote = document.getElementById('niCategoryNote');
+      if (niCategoryNote) {
+        niCategoryNote.textContent = overStatePensionAge
+          ? 'Over State Pension age: category C, no employee NI.'
+          : 'NI uses Category A (standard employee) rates.';
       }
       const isScottish = getCheckbox('isScottish');
       const hasChildcare = getCheckbox('hasChildcare');
@@ -748,8 +803,12 @@
       const pensionMode = getPensionMode();
       const personalPensionRaw = getNumericInput('personalPension');
       const employerPensionRaw = getNumericInput('employerPension');
-      const personalPension = pensionMode === 'percent' ? Math.round(grossSalary * personalPensionRaw / 100) : personalPensionRaw;
-      const employerPension = pensionMode === 'percent' ? Math.round(grossSalary * employerPensionRaw / 100) : employerPensionRaw;
+      // Pension % applies to total pay, or to salary only if the box is unticked
+      const showPensionOnBonus = pensionMode === 'percent' && extraPay > 0 && (personalPensionRaw > 0 || employerPensionRaw > 0);
+      showIf('pensionOnBonusGroup', showPensionOnBonus);
+      const pensionBase = showPensionOnBonus && !getCheckbox('pensionOnBonus') ? basicPay : grossSalary;
+      const personalPension = pensionMode === 'percent' ? Math.round(pensionBase * personalPensionRaw / 100) : personalPensionRaw;
+      const employerPension = pensionMode === 'percent' ? Math.round(pensionBase * employerPensionRaw / 100) : employerPensionRaw;
       const additionalPension = getNumericInput('additionalPension');
       const cycleToWork = getNumericInput('cycleToWork');
       const evLease = getNumericInput('evLease');
@@ -787,7 +846,8 @@
         evLease,
         studentLoanPlans,
         isScottish,
-        bikDetails
+        bikDetails,
+        overStatePensionAge
       });
 
       const { scenarioA, scenarioB, comparison } = result;

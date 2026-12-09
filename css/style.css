@@ -1873,3 +1873,7 @@ main p a, main li a, .warning a {
     white-space: normal;
   }
 }
+
+.pay-row-even {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
