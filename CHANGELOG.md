@@ -129,3 +129,13 @@ To undo everything, see `docs/REVERT-live-backup-2026-10-21.md`.
 |:-|:-|:-|
 | L1 | profiles/*.html | "Other calculators" line under "Related analysis": each calculator links the other 6 (each calculator now has 14 internal pages linking to it, was 2 to 7) |
 | L2 | blog/*.html | "Also available" lists every calculator not in the article's main buttons (added to mileage, MTD and April 2027 articles); new "Related reading" line with 2 related articles |
+
+## Tax code input (branch `feature/tax-code`)
+
+| ID | File | Change |
+|:-|:-|:-|
+| T1 | js/tax-engine.js | Band loop moved into `calcTaxThroughBands` (shared); `calcIncomeTax` results unchanged |
+| T2 | js/tax-code.js | New: reads PAYE tax codes (L, M, N, T, 0T, BR, D0, D1, SD0 to SD3, NT, K, S and C prefixes, W1, M1, X, NONCUM) and works out tax as payroll does (HMRC Tables A: n x 10 + 9; K code tax held to half of pay) |
+| T3 | js/salary-sacrifice.js | Optional `taxCode` input |
+| T4 | profiles/employed.html | "Tax code (optional)" box under Scottish taxpayer, plain-words note, breakdown row shows the code's tax-free pay; guide and assumptions updated |
+| T5 | tests/tax-code-checks.mjs | 56 checks |

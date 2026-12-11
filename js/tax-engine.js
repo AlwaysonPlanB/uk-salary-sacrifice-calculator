@@ -164,18 +164,15 @@ export function calcPersonalAllowance(grossIncome) {
 /* ------------------------------------------------------------------ */
 
 /**
- * Progressive income tax for England/Wales/NI or Scotland.
- * Returns { tax, effectiveRate, marginalRate, personalAllowance, breakdown[] }
+ * Tax on income left after allowances, run through the rUK or Scottish bands.
+ * Band widths match GOV.UK "Rates and thresholds for employers" (above the PAYE threshold).
+ * Returns { tax, marginalRate, breakdown[] }
  */
-export function calcIncomeTax(taxableIncome, isScottish = false, allowanceIncome = taxableIncome) {
-  // allowanceIncome: income used to taper the PA (pass salary + dividends for directors)
-  const pa = calcPersonalAllowance(allowanceIncome);
-  const incomeAfterPA = Math.max(0, taxableIncome - pa);
-
+export function calcTaxThroughBands(incomeAfterPA, isScottish = false) {
   const bands = isScottish ? RATES.scottishTax : RATES.incomeTax;
   const breakdown = [];
   let totalTax = 0;
-  let remaining = incomeAfterPA;
+  let remaining = Math.max(0, incomeAfterPA);
   let marginalRate = 0;
 
   for (const [name, band] of Object.entries(bands)) {
@@ -209,6 +206,23 @@ export function calcIncomeTax(taxableIncome, isScottish = false, allowanceIncome
 
     remaining -= taxableInBand;
   }
+
+  return { tax: round2(totalTax), marginalRate, breakdown };
+}
+
+/**
+ * Progressive income tax for England/Wales/NI or Scotland.
+ * Returns { tax, effectiveRate, marginalRate, personalAllowance, breakdown[] }
+ */
+export function calcIncomeTax(taxableIncome, isScottish = false, allowanceIncome = taxableIncome) {
+  // allowanceIncome: income used to taper the PA (pass salary + dividends for directors)
+  const pa = calcPersonalAllowance(allowanceIncome);
+  const incomeAfterPA = Math.max(0, taxableIncome - pa);
+
+  const banded = calcTaxThroughBands(incomeAfterPA, isScottish);
+  const breakdown = banded.breakdown;
+  let totalTax = banded.tax;
+  let marginalRate = banded.marginalRate;
 
   totalTax = round2(totalTax);
 

@@ -199,6 +199,13 @@
             </div>
 
             <div class="form-group">
+              <label for="taxCode">Tax code (optional)</label>
+              <input type="text" id="taxCode" placeholder="e.g. 1257L" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16">
+              <p class="pay-note" id="taxCodeHint">Leave blank to use the standard &pound;12,570 Personal Allowance. Your code is on your payslip or in the HMRC app.</p>
+              <p class="pay-note" id="taxCodeNote" style="display:none;"></p>
+            </div>
+
+            <div class="form-group">
               <label class="checkbox-group">
                 <input type="checkbox" id="hasChildcare">
                 I use Tax-Free Childcare
@@ -359,7 +366,7 @@
               <span class="value" id="resTaxable">&pound;0</span>
             </div>
             <div class="result-row">
-              <span class="label">Personal Allowance</span>
+              <span class="label" id="resPALabel">Personal Allowance</span>
               <span class="value" id="resPA">&pound;12,570</span>
             </div>
             <div class="result-row negative">
@@ -499,7 +506,7 @@
         <ol>
           <li><strong>Start with your gross pay</strong> for the year, including any bonus and overtime. If you enter pay per month, week or hour, the calculator first turns it into a yearly figure (12 months or 52 weeks a year).</li>
           <li><strong>Take off any salary sacrifice</strong>, such as pension, cycle to work or an electric car lease. Tax and National Insurance are worked out on what is left.</li>
-          <li><strong>Apply your Personal Allowance.</strong> The first &pound;12,570 is tax-free. It falls by &pound;1 for every &pound;2 of adjusted net income over &pound;100,000.</li>
+          <li><strong>Apply your Personal Allowance.</strong> The first &pound;12,570 is tax-free. It falls by &pound;1 for every &pound;2 of adjusted net income over &pound;100,000. If you enter your tax code, the calculator uses the tax-free pay in your code instead, as payroll does: 1257L gives &pound;12,579 for the year in HMRC&rsquo;s payroll tables.</li>
           <li><strong>Work out Income Tax</strong> on the rest, band by band (tables below).</li>
           <li><strong>Work out employee National Insurance:</strong> 8% on earnings between &pound;12,570 and &pound;50,270 a year, then 2% above. If you are over State Pension age, you pay none.</li>
           <li><strong>Take off student loan repayments</strong> if you have a plan: a percentage of your earnings above your plan&rsquo;s threshold.</li>
@@ -567,7 +574,7 @@
 
         <h3 id="payslip-differences">Why your payslip might not match</h3>
         <ul>
-          <li><strong>Your tax code.</strong> 1257L is the code most people with one job or pension have. Company benefits, such as medical insurance, can reduce your tax-free amount and change your code. If you start a job and your new employer does not know your previous income, you may be on an emergency tax code, ending in W1, M1, X or NONCUM. Then your tax is worked out on that week or month&rsquo;s pay only. <a href="https://www.gov.uk/tax-codes" target="_blank" rel="noopener noreferrer">GOV.UK: Tax codes &rarr;</a></li>
+          <li><strong>Your tax code.</strong> 1257L is the code most people with one job or pension have. Company benefits, such as medical insurance, can reduce your tax-free amount and change your code. If you start a job and your new employer does not know your previous income, you may be on an emergency tax code, ending in W1, M1, X or NONCUM. Then your tax is worked out on that week or month&rsquo;s pay only. You can enter your code in the calculator above to see the tax payroll takes on it. <a href="https://www.gov.uk/tax-codes" target="_blank" rel="noopener noreferrer">GOV.UK: Tax codes &rarr;</a></li>
           <li><strong>Pay period.</strong> National Insurance thresholds are set per week or per month (&pound;242 to &pound;967 a week, &pound;1,048 to &pound;4,189 a month), so a month with a bonus or overtime can show more National Insurance than an even share of the yearly figure.</li>
           <li><strong>How your pension is paid.</strong> The calculator treats your pension contribution as salary sacrifice. If your pension uses relief at source instead, you pay in from your pay after tax and your pension provider claims tax relief at the basic 20% rate. <a href="https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief" target="_blank" rel="noopener noreferrer">GOV.UK: Pension tax relief &rarr;</a></li>
           <li><strong>Other taxable benefits.</strong> The calculator includes an electric car lease through salary sacrifice. Other benefits, such as a company car you do not lease through salary sacrifice, or medical insurance, are not included.</li>
@@ -619,7 +626,7 @@
           <ul style="font-size:0.85rem; color:var(--text-muted); line-height:1.9; padding-left:1.2rem;">
             <li><strong>Tax region:</strong> England, Wales &amp; Northern Ireland rates are used by default. Tick &ldquo;Scottish taxpayer&rdquo; for Scottish income tax bands. <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Income Tax rates &rarr;</a></li>
             <li><strong>National Insurance:</strong> Category A (standard employee) rates are assumed. Other NI categories (B, C, H, M, Z) have different rates. <a href="https://www.gov.uk/national-insurance-rates-letters" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: NI categories &rarr;</a></li>
-            <li><strong>Personal Allowance:</strong> Standard &pound;12,570 assumed. Marriage Allowance transfers and Blind Person&rsquo;s Allowance are not included. <a href="https://www.gov.uk/income-tax-rates/income-tax-rates" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Personal Allowance &rarr;</a></li>
+            <li><strong>Personal Allowance:</strong> Standard &pound;12,570 assumed, unless you enter your tax code. Marriage Allowance transfers and Blind Person&rsquo;s Allowance are not included. <a href="https://www.gov.uk/income-tax-rates/income-tax-rates" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Personal Allowance &rarr;</a></li>
             <li><strong>Student loans:</strong> This calculator works out repayments on your pay after salary sacrifice. We could not confirm on GOV.UK how every payroll treats salary sacrifice, so check your payslip or ask an accountant. <a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Student loan repayments &rarr;</a></li>
             <li><strong>Pension tax relief:</strong> Salary sacrifice pension contributions reduce both income tax and NI. Personal contributions receive basic-rate relief at source; higher-rate relief must be claimed via Self Assessment. <a href="https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Pension tax relief &rarr;</a></li>
             <li><strong>BIK rates:</strong> Electric vehicle BIK at 4% for 2026/27. Hybrid and petrol rates vary by CO2 emissions. Diesel cars include a 4% supplement here, which we could not confirm on GOV.UK, so check with an accountant. <a href="https://www.gov.uk/tax-company-benefits" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">HMRC: Company car tax &rarr;</a></li>
@@ -662,7 +669,7 @@
 
   <!-- Calculator Script -->
   <script type="module">
-    import { formatCurrency, formatCurrencyPence, formatPercent } from '../js/tax-engine.js';
+    import { formatCurrency, formatCurrencyPence, formatPercent, calcPersonalAllowance } from '../js/tax-engine.js';
     import { calcSalarySacrifice, calcBiKTax } from '../js/salary-sacrifice.js';
     import { getWarnings } from '../js/warnings.js';
     import { renderCalendar } from '../js/calendar.js';
@@ -670,6 +677,7 @@
     import { getRecommendations, renderAffiliates } from '../js/affiliate.js';
     import { renderMileageBox, approvedMileage } from '../js/mileage-box.js';
     import { toYearly, perPeriod } from '../js/pay-period.js';
+    import { parseTaxCode, describeTaxCode } from '../js/tax-code.js';
     import {
       setupTheme,
       setupCollapsibles,
@@ -795,7 +803,13 @@
           ? 'Over State Pension age: category C, no employee NI.'
           : 'NI uses Category A (standard employee) rates.';
       }
-      const isScottish = getCheckbox('isScottish');
+      const scottishBox = getCheckbox('isScottish');
+
+      // Tax code (optional): when valid, tax follows the code as payroll does, and an S prefix sets Scottish rates
+      const taxCode = parseTaxCode(document.getElementById('taxCode')?.value);
+      const useCode = taxCode?.valid === true;
+      const isScottish = useCode ? taxCode.region === 'scotland' : scottishBox;
+      showIf('taxCodeHint', !taxCode);
       const hasChildcare = getCheckbox('hasChildcare');
       const studentLoan1 = getSelectValue('studentLoan1', 'none');
       const studentLoan2 = getSelectValue('studentLoan2', 'none');
@@ -848,7 +862,8 @@
         studentLoanPlans,
         isScottish,
         bikDetails,
-        overStatePensionAge
+        overStatePensionAge,
+        taxCode: useCode ? taxCode : null
       });
 
       const { scenarioA, scenarioB, comparison } = result;
@@ -857,7 +872,40 @@
       setResult('resGross', grossSalary, { format: 'currency' });
       setResult('resSacrifice', scenarioA.totalSacrifice, { format: 'currency' });
       setResult('resTaxable', scenarioA.reducedGross, { format: 'currency' });
-      setResult('resPA', scenarioA.personalAllowance, { format: 'currency' });
+      const paLabel = document.getElementById('resPALabel');
+      if (useCode && taxCode.kind === 'k') {
+        if (paLabel) paLabel.textContent = `Added to taxable pay (${taxCode.code})`;
+        setResult('resPA', taxCode.additionalPay, { format: 'currency' });
+      } else {
+        if (paLabel) paLabel.textContent = useCode ? `Tax-free pay (${taxCode.code})` : 'Personal Allowance';
+        setResult('resPA', scenarioA.personalAllowance, { format: 'currency' });
+      }
+
+      const codeNote = document.getElementById('taxCodeNote');
+      if (codeNote) {
+        const govLink = ' <a href="https://www.gov.uk/tax-codes" target="_blank" rel="noopener noreferrer">GOV.UK: Tax codes &rarr;</a>';
+        let html = '';
+        if (taxCode && !useCode) {
+          html = 'We did not recognise that tax code, so the standard &pound;12,570 Personal Allowance is used. Check it against your payslip.' + govLink;
+        } else if (useCode) {
+          const parts = [describeTaxCode(taxCode)];
+          if ((taxCode.region === 'scotland') !== scottishBox) parts.push('This follows your code, not the Scottish taxpayer box.');
+          const adjustedNet = grossSalary - personalPension - additionalPension - cycleToWork - evLease;
+          if (taxCode.kind === 'allowance' && taxCode.freePay > 0 && adjustedNet > 100000) {
+            parts.push(`Your adjusted net income is over &pound;100,000, so your Personal Allowance for the year is ${formatCurrency(calcPersonalAllowance(adjustedNet))}. Your code may already include this. If it does not, payroll may take too little tax and you may owe the rest.`);
+          }
+          if (scenarioA.taxCodeCapped) {
+            parts.push('With a K code, payroll cannot take more than half your pay in tax, so the tax shown is held to that limit. HMRC says any shortfall is collected on a later payday if possible.');
+          }
+          if (bikDetails) {
+            parts.push('Company car tax is often collected through your tax code. If your code already includes the car, the BIK Tax line counts it twice: clear the P11D value to see your pay on your code alone.');
+          }
+          parts.push('This is the tax payroll takes on your code. Your final tax for the year can differ, for example if your code is wrong.');
+          html = parts.map(t => t.replace(/&(?![a-z]+;|#)/g, '&amp;')).join(' ') + govLink;
+        }
+        codeNote.innerHTML = html;
+        codeNote.style.display = html ? '' : 'none';
+      }
       setResult('resTax', scenarioA.incomeTax, { format: 'currency' });
       setResult('resNI', scenarioA.nationalInsurance, { format: 'currency' });
       setResult('resStudentLoan', scenarioA.studentLoan.total, { format: 'currency' });
